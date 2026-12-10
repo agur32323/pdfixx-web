@@ -333,7 +333,42 @@ function Faq() {
   );
 }
 
-export function HomeScreen() {
+type GuideTeaser = { slug: string; tool?: string; tr: { title: string; description: string }; en: { title: string; description: string } };
+
+function GuidesBand({ guides }: { guides: GuideTeaser[] }) {
+  const t = useT();
+  return (
+    <section className="mx-auto max-w-6xl px-4 md:px-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 className="font-display text-[30px] font-extrabold tracking-[-0.03em] md:text-[40px]">{t("webGuidesHomeTitle")}</h2>
+          <p className="mt-2 text-[16px] text-fg-2">{t("webGuidesHomeSub")}</p>
+        </div>
+        <Link href="/guides" className="press flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-[14px] font-semibold">
+          {t("webNavGuidesAll")} <ArrowRight className="size-4" />
+        </Link>
+      </div>
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {guides.map((g) => {
+          const tool = g.tool ? toolById(g.tool) : undefined;
+          const Icon = tool?.icon ?? BookOpen;
+          const text = t.lang === "tr" ? g.tr : g.en;
+          return (
+            <Link key={g.slug} href={`/guides/${g.slug}`} className="press lift flex flex-col rounded-[24px] border border-line bg-surface p-6">
+              <IconTile color={tool ? categoryColor(tool.category) : "var(--brand)"} size={40}>
+                <Icon className="size-5" />
+              </IconTile>
+              <h3 className="mt-4 text-[17px] leading-snug font-bold tracking-[-0.01em]">{text.title}</h3>
+              <p className="mt-2 line-clamp-3 text-[14px] leading-relaxed text-fg-2">{text.description}</p>
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+export function HomeScreen({ guides }: { guides: GuideTeaser[] }) {
   const t = useT();
   const router = useRouter();
   const [query, setQuery] = useState("");
@@ -451,6 +486,7 @@ export function HomeScreen() {
         <Features />
         <Steps />
         <AppBand />
+        <GuidesBand guides={guides} />
         <Faq />
       </div>
 

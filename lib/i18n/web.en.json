@@ -177,5 +177,19 @@
   "webFilterOriginal": "Original",
   "webFilterEnhance": "Enhance",
   "webFilterGray": "Gray",
-  "webFilterBw": "B&W"
+  "webFilterBw": "B&W",
+  "webArticleAbout": "About {tool}",
+  "webArticleUses": "When it helps",
+  "webArticleTips": "Tips",
+  "webArticleFaq": "Frequently asked questions",
+  "webNavGuidesAll": "All guides",
+  "webGuidesTitle": "PDF guides",
+  "webGuidesIntro": "Plain, practical guides that walk you through everyday tasks with PDFs, photos and drawings.",
+  "webGuidesHomeTitle": "Guides",
+  "webGuidesHomeSub": "Short, practical articles to help you get more done with PDFs.",
+  "webGuideRead": "Read the guide",
+  "webGuideMinutes": "{count} min read",
+  "webGuideUpdated": "Updated: {date}",
+  "webGuideTry": "Open the tool",
+  "webGuideMore": "More guides"
 }

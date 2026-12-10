@@ -244,12 +244,28 @@ button,
   margin: 2rem 0 0.6rem;
   letter-spacing: -0.01em;
 }
+.prose-page h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 1.5rem 0 0.4rem;
+}
+.prose-page h2 + h3 {
+  margin-top: 0.75rem;
+}
+.prose-page li + li {
+  margin-top: 0.3rem;
+}
+.prose-page li > ul {
+  margin: 0.4rem 0 0.2rem;
+}
 .prose-page p,
 .prose-page li {
   color: var(--fg-2);
   line-height: 1.7;
 }
-.prose-page p + p {
+.prose-page p + p,
+.prose-page ul + p,
+.prose-page ol + p {
   margin-top: 0.75rem;
 }
 .prose-page ul {

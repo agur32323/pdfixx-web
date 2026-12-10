@@ -178,7 +178,7 @@ export function SiteHeader() {
             <Sparkles className="size-4 text-violet" />
             {t("toolAi")}
           </Link>
-          {navLink("/how-to-merge-pdf", t("webNavGuides"))}
+          {navLink("/guides", t("webNavGuides"))}
 
           {open && (
             <div className="absolute inset-x-0 top-full" onMouseEnter={() => hover(true)}>
@@ -241,7 +241,7 @@ export function SiteHeader() {
               <ToolsPanel onPick={() => setMobile(false)} />
             </div>
             <div className="mt-6 grid gap-1 border-t border-line pt-4 text-[15px] font-medium">
-              <Link href="/how-to-merge-pdf" className="py-2">{t("webNavGuides")}</Link>
+              <Link href="/guides" className="py-2">{t("webNavGuides")}</Link>
               <Link href="/settings" className="py-2">{t("navSettings")}</Link>
               <Link href="/about" className="py-2">{t("webFooterAbout")}</Link>
             </div>
@@ -295,9 +295,7 @@ export function SiteFooter() {
           {col(t("webFooterCompany"), [
             { href: "/about", label: t("webFooterAbout") },
             { href: "/contact", label: t("webFooterContact") },
-            { href: "/how-to-merge-pdf", label: t("webGuideMerge") },
-            { href: "/how-to-split-pdf", label: t("webGuideSplit") },
-            { href: "/how-to-convert-word-to-pdf", label: t("webGuideWord") },
+            { href: "/guides", label: t("webNavGuides") },
           ])}
           {col(t("webFooterLegal"), [
             { href: "/privacy", label: t("privacyPolicy") },

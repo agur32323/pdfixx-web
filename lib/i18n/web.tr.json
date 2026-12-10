@@ -177,5 +177,19 @@
   "webFilterOriginal": "Orijinal",
   "webFilterEnhance": "İyileştir",
   "webFilterGray": "Gri",
-  "webFilterBw": "Siyah-beyaz"
+  "webFilterBw": "Siyah-beyaz",
+  "webArticleAbout": "{tool} hakkında",
+  "webArticleUses": "Ne zaman işine yarar?",
+  "webArticleTips": "İpuçları",
+  "webArticleFaq": "Sık sorulan sorular",
+  "webNavGuidesAll": "Tüm rehberler",
+  "webGuidesTitle": "PDF rehberleri",
+  "webGuidesIntro": "PDF, fotoğraf ve çizim dosyalarıyla ilgili günlük işleri adım adım anlatan, sade ve uygulanabilir rehberler.",
+  "webGuidesHomeTitle": "Rehberler",
+  "webGuidesHomeSub": "PDF işlerini daha iyi yapmak için kısa ve uygulanabilir yazılar.",
+  "webGuideRead": "Rehberi oku",
+  "webGuideMinutes": "{count} dk okuma",
+  "webGuideUpdated": "Güncellendi: {date}",
+  "webGuideTry": "Aracı aç",
+  "webGuideMore": "Diğer rehberler"
 }

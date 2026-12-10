@@ -584,7 +584,7 @@ export async function downloadZip(files: LibFile[], name: string) {
 
 // -------------------------------------------------------------- scaffold
 
-/** Breadcrumb, title, the tool itself with a floating action bar, then how-to, related tools and an ad. */
+/** Breadcrumb, title, the tool itself with a floating action bar, then an ad. The article under it lives in the page (components/tool-article.tsx). */
 export function ToolScaffold({
   tool,
   children,
@@ -671,56 +671,8 @@ export function ToolScaffold({
       </div>
 
       <AdSlot className="mt-16 px-4" />
-      <ToolInfo tool={tool} />
 
       {st.kind === "running" && <JobOverlay stage={st.stage} progress={st.progress} cloud={tool.cloud} onCancel={job.cancel} />}
-    </div>
-  );
-}
-
-/** Under every tool: a short how-to and related tools (useful for people and search engines). */
-function ToolInfo({ tool }: { tool: ToolDef }) {
-  const t = useT();
-  const related = [...TOOLS.filter((x) => x.category === tool.category && x.id !== tool.id), ...TOOLS.filter((x) => ["merge", "compress", "ai", "pdf_word", "sign"].includes(x.id) && x.category !== tool.category && x.id !== tool.id)].slice(0, 6);
-  const steps = [
-    [t("webStep1"), t("webStep1Sub")],
-    [t("webStep2"), t("webStep2Sub")],
-    [t("webStep3"), t("webStep3Sub")],
-  ];
-  return (
-    <div className="mx-auto mt-16 grid max-w-6xl gap-16 px-4 md:px-8">
-      <section>
-        <h2 className="font-display text-center text-[26px] font-extrabold tracking-[-0.03em] md:text-[32px]">{t("webHowTo", { tool: t(tool.title) })}</h2>
-        <ol className="mt-8 grid gap-4 md:grid-cols-3">
-          {steps.map(([title, body], i) => (
-            <li key={title} className="rounded-[22px] border border-line bg-surface p-6">
-              <span className="grid size-9 place-items-center rounded-full bg-[color-mix(in_srgb,var(--brand)_12%,transparent)] text-[14px] font-bold text-brand">{i + 1}</span>
-              <div className="mt-4 text-[16px] font-bold">{title}</div>
-              <p className="mt-1 text-[14px] leading-relaxed text-fg-2">{body}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="mx-auto mt-6 max-w-2xl text-center text-[14px] text-fg-3">{tool.cloud ? t("cloudNote") : t("offlineNote")}</p>
-      </section>
-      <section>
-        <h2 className="mb-6 text-[20px] font-bold tracking-[-0.02em]">{t("webRelated")}</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {related.map((x) => {
-            const Icon = x.icon;
-            return (
-              <Link key={x.id} href={toolHref(x)} className="press lift flex items-center gap-4 rounded-[20px] border border-line bg-surface p-4">
-                <IconTile color={categoryColor(x.category)} size={40}>
-                  <Icon className="size-5" />
-                </IconTile>
-                <span className="min-w-0">
-                  <span className="block text-[15px] font-bold">{t(x.title)}</span>
-                  <span className="block truncate text-[13px] text-fg-2">{t(x.sub)}</span>
-                </span>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
     </div>
   );
 }
