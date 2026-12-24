@@ -41,7 +41,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="tr" className={inter.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1336089357343296" crossOrigin="anonymous" />
       </head>
       <body>
         <Providers>{children}</Providers>
