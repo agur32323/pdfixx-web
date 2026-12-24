@@ -4,6 +4,7 @@ import { Suspense } from "react";
 
 import { ToolArticle } from "@/components/tool-article";
 import { ToolScreen } from "@/components/tool-screen";
+import { GUIDES } from "@/lib/content/guides";
 import { toolArticlesEn } from "@/lib/content/tool-articles.en";
 import { toolArticlesTr } from "@/lib/content/tool-articles.tr";
 import { serverT } from "@/lib/i18n/strings";
@@ -37,6 +38,8 @@ export default async function ToolPage({ params }: Props) {
   if (!tool) notFound();
   const tr = toolArticlesTr[tool.id];
   const en = toolArticlesEn[tool.id];
+  const g = GUIDES.find((x) => x.tool === tool.id);
+  const guide = g && { slug: g.slug, tr: g.tr.title, en: g.en.title };
   const t = serverT("tr");
   const jsonLd = [
     {
@@ -61,7 +64,7 @@ export default async function ToolPage({ params }: Props) {
       <Suspense>
         <ToolScreen id={tool.id as Parameters<typeof ToolScreen>[0]["id"]} />
       </Suspense>
-      <ToolArticle id={tool.id} tr={tr} en={en} />
+      <ToolArticle id={tool.id} tr={tr} en={en} guide={guide} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </>
   );

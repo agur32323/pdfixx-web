@@ -1,3 +1,5 @@
+import { moreGuidesEn } from "./guides-more.en";
+import { moreGuidesTr } from "./guides-more.tr";
 import { guidesEn } from "./guides.en";
 import { guidesTr } from "./guides.tr";
 
@@ -36,9 +38,24 @@ const META: Omit<Guide, "tr" | "en">[] = [
   { slug: "how-to-split-pdf", tool: "split", updated: "2026-12-10" },
   { slug: "how-to-convert-word-to-pdf", tool: "word_pdf", updated: "2026-12-10" },
   { slug: "are-online-pdf-tools-safe", updated: "2026-12-10" },
+  { slug: "how-to-convert-pdf-to-excel", tool: "pdf_excel", updated: "2026-12-24" },
+  { slug: "how-to-add-watermark-to-pdf", tool: "watermark", updated: "2026-12-24" },
+  { slug: "how-to-convert-photos-to-pdf", tool: "imagepdf", updated: "2026-12-24" },
+  { slug: "how-to-remove-password-from-pdf", tool: "unlock", updated: "2026-12-24" },
+  { slug: "how-to-add-page-numbers-to-pdf", tool: "page_numbers", updated: "2026-12-24" },
+  { slug: "dwg-vs-dxf-difference", tool: "dxf_pdf", updated: "2026-12-24" },
+  { slug: "how-to-convert-pdf-to-jpg", tool: "pdf_image", updated: "2026-12-24" },
+  { slug: "how-to-rotate-and-reorder-pdf-pages", tool: "organize", updated: "2026-12-24" },
+  { slug: "how-to-annotate-pdf", tool: "annotate", updated: "2026-12-24" },
+  { slug: "how-to-convert-excel-to-pdf", tool: "excel_pdf", updated: "2026-12-24" },
+  { slug: "how-to-repair-corrupted-pdf", tool: "repair", updated: "2026-12-24" },
+  { slug: "how-to-convert-powerpoint-to-pdf", tool: "ppt_pdf", updated: "2026-12-24" },
 ];
 
-export const GUIDES: Guide[] = META.map((m) => ({ ...m, tr: guidesTr[m.slug], en: guidesEn[m.slug] }));
+const TR = { ...guidesTr, ...moreGuidesTr };
+const EN = { ...guidesEn, ...moreGuidesEn };
+
+export const GUIDES: Guide[] = META.map((m) => ({ ...m, tr: TR[m.slug], en: EN[m.slug] }));
 
 export const guideBySlug = (slug: string) => GUIDES.find((g) => g.slug === slug);
 

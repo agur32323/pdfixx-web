@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronDown, Cloud, Lightbulb, ShieldCheck } from "lucide-react";
+import { ArrowRight, BookOpen, Check, ChevronDown, Cloud, Lightbulb, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
 import type { ToolArticle as Article } from "@/lib/content/types";
@@ -14,7 +14,18 @@ import { IconTile } from "./ui";
  * related tools. It's rendered on the server too, so search engines and ad
  * reviewers see real content rather than an empty app shell.
  */
-export function ToolArticle({ id, tr, en }: { id: string; tr: Article; en: Article }) {
+export function ToolArticle({
+  id,
+  tr,
+  en,
+  guide,
+}: {
+  id: string;
+  tr: Article;
+  en: Article;
+  /** The guide about this tool, if there is one. */
+  guide?: { slug: string; tr: string; en: string };
+}) {
   const t = useT();
   const tool = toolById(id)!;
   const a = t.lang === "tr" ? tr : en;
@@ -91,6 +102,19 @@ export function ToolArticle({ id, tr, en }: { id: string; tr: Article; en: Artic
             ))}
           </div>
         </section>
+
+        {guide && (
+          <Link href={`/guides/${guide.slug}`} className="press lift flex items-center gap-4 rounded-[22px] border border-line bg-surface p-5">
+            <IconTile color="var(--brand)" size={44}>
+              <BookOpen className="size-5" />
+            </IconTile>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[12px] font-semibold tracking-wide text-fg-3 uppercase">{t("webGuideRelated")}</span>
+              <span className="mt-0.5 block text-[16px] leading-snug font-bold">{t.lang === "tr" ? guide.tr : guide.en}</span>
+            </span>
+            <ArrowRight className="size-5 shrink-0 text-fg-3" />
+          </Link>
+        )}
       </article>
 
       <section>

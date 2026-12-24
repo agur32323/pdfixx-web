@@ -191,5 +191,6 @@
   "webGuideMinutes": "{count} min read",
   "webGuideUpdated": "Updated: {date}",
   "webGuideTry": "Open the tool",
-  "webGuideMore": "More guides"
+  "webGuideMore": "More guides",
+  "webGuideRelated": "In-depth guide"
 }

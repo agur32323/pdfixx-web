@@ -7,8 +7,14 @@ import { makeT, type Lang, type T } from "./strings";
 
 export { format, type Lang, type StringKey, type T } from "./strings";
 
+// Search and ad crawlers (their headless browsers report English) get the
+// Turkish page the server rendered, so the rendered page matches its HTML,
+// <title>, description and lang attribute.
+const CRAWLER = /bot\b|crawler|spider|Mediapartners-Google|Google-InspectionTool|Chrome-Lighthouse/i;
+
 function systemLang(): Lang {
   if (typeof navigator === "undefined") return "tr";
+  if (CRAWLER.test(navigator.userAgent)) return "tr";
   return (navigator.languages?.[0] ?? navigator.language ?? "tr").toLowerCase().startsWith("tr") ? "tr" : "en";
 }
 

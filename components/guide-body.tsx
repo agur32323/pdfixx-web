@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-/** **bold** and [text](/href) inside a line. */
+/** **bold** (which may hold a link) and [text](/href) inside a line. */
 function inline(text: string): ReactNode[] {
   const out: ReactNode[] = [];
   const re = /\*\*(.+?)\*\*|\[(.+?)\]\((.+?)\)/g;
@@ -9,7 +9,7 @@ function inline(text: string): ReactNode[] {
   let m: RegExpExecArray | null;
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(text.slice(last, m.index));
-    if (m[1] != null) out.push(<strong key={m.index}>{m[1]}</strong>);
+    if (m[1] != null) out.push(<strong key={m.index}>{inline(m[1])}</strong>);
     else
       out.push(
         <Link key={m.index} href={m[3]}>

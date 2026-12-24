@@ -191,5 +191,6 @@
   "webGuideMinutes": "{count} dk okuma",
   "webGuideUpdated": "Güncellendi: {date}",
   "webGuideTry": "Aracı aç",
-  "webGuideMore": "Diğer rehberler"
+  "webGuideMore": "Diğer rehberler",
+  "webGuideRelated": "Ayrıntılı rehber"
 }
